@@ -61,6 +61,8 @@
   .gauge .zone{position:absolute;top:0;height:6px;border-radius:3px}
   .gauge .mk{position:absolute;top:-4px;width:2px;height:14px;background:var(--mu)}
   .gauge .mk span{position:absolute;top:15px;left:50%;transform:translateX(-50%);font:9px var(--mono);color:var(--mu);white-space:nowrap}
+  .gauge.g2{margin-top:26px}
+  .gauge .mk.up span{top:-17px}
   .gauge .pt{position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;border:2px solid var(--bg);transform:translateX(-50%)}
   .news{margin-top:12px;padding-top:10px;border-top:1px solid var(--bd)}
   .news .h{font-size:12px;line-height:1.45;margin-bottom:5px}
@@ -73,6 +75,16 @@
   .pos,.m4 .v.pos,.mini .v.pos{color:var(--g)}
   .neg,.m4 .v.neg,.mini .v.neg{color:var(--r)}
   .tab small{display:block;font-weight:400;font-size:10px;opacity:.75;margin-top:2px}
+  .tbar{height:6px;background:var(--s2);border-radius:3px;overflow:hidden;margin:10px 0 6px}
+  .tbar div{height:100%;background:var(--bl);border-radius:3px}
+  .ap-top{background:var(--s2);border:1px solid var(--gb);border-radius:8px;padding:12px;margin:10px 0 8px}
+  .ap-top .tk{font-size:20px}
+  .ap-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 0;border-top:1px solid var(--bd);font-size:12px}
+  .ap-row:first-child{border-top:none}
+  .tag{font:600 9px var(--mono);text-transform:uppercase;border-radius:3px;padding:1px 5px;border:1px solid var(--bd);color:var(--mu);white-space:nowrap}
+  .tag.warn{color:var(--y);border-color:var(--yb);background:var(--yd)}
+  .tag.ok{color:var(--g);border-color:var(--gb);background:var(--gd)}
+  .chart text{font:9px var(--mono);fill:var(--mu)}
   .sig{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 4px;font-size:11px;color:var(--mu)}
   .chip{border-radius:4px;padding:3px 8px;font:700 10px var(--mono);letter-spacing:.4px;text-transform:uppercase;border:1px solid}
   .c-COMPRAR{background:var(--gd);color:var(--g);border-color:var(--gb)}
@@ -109,17 +121,39 @@
       </div>
       <div class="alloc" id="alloc"></div>
       <div class="legend" id="legend"></div>
-      <div class="grid2">
-        <div class="mini"><div class="lbl">Rend. YTD</div><div class="v" id="vYtd">—</div><div class="s" id="vSpyYtd">—</div></div>
-        <div class="mini"><div class="lbl">Rend. 3 meses</div><div class="v" id="v3m">—</div><div class="s" id="vSpy3m">—</div></div>
+    </div>
+
+    <!-- OBJETIVO VS S&P -->
+    <div class="card" id="objCard">
+      <div class="row"><span class="lbl">Objetivo · ganarle al S&amp;P</span><span class="mono" style="font-size:10px;color:var(--mu)" id="objMes"></span></div>
+      <div class="grid3" style="margin:10px 0 4px">
+        <div class="mini"><div class="lbl">Tu cartera</div><div class="v" id="objC">—</div></div>
+        <div class="mini"><div class="lbl" id="objBL">SPY</div><div class="v" id="objS">—</div></div>
+        <div class="mini"><div class="lbl">Diferencia</div><div class="v" id="objD">—</div></div>
       </div>
+      <div id="objChart"></div>
+      <div class="tbar"><div id="objT"></div></div>
+      <div class="s" style="font-size:10px;color:var(--mu);line-height:1.5" id="objNota"></div>
+    </div>
+
+    <!-- PRÓXIMO APORTE -->
+    <div class="card" id="apCard">
+      <div class="row"><span class="lbl" id="apTit">Próximo aporte</span><span class="mono" style="font-size:10px;color:var(--mu)" id="apRegla"></span></div>
+      <div id="apBody"></div>
+    </div>
+
+    <!-- CUPO -->
+    <div class="card" id="cupoCard">
+      <div class="row"><span class="lbl">Cupo de acciones individuales</span><span class="mono" style="font-size:13px;font-weight:700" id="cupoN"></span></div>
+      <div class="tbar" style="margin:8px 0 10px"><div id="cupoBar"></div></div>
+      <div id="cupoBody" style="font-size:12px;line-height:1.6"></div>
     </div>
 
     <!-- SEMÁFORO -->
     <div class="grid3">
-      <div class="kpi"><div class="lbl">🟢 Compra</div><div class="v" style="color:var(--g)" id="cG">-</div><div class="s">margen ≥ umbral</div></div>
-      <div class="kpi"><div class="lbl">🟡 Bajo umbral</div><div class="v" style="color:var(--y)" id="cY">-</div><div class="s">margen 0% a umbral</div></div>
-      <div class="kpi"><div class="lbl">🔴 Sobre VI</div><div class="v" style="color:var(--r)" id="cR">-</div><div class="s">sin margen</div></div>
+      <div class="kpi"><div class="lbl">🟢 Comprar</div><div class="v" style="color:var(--g)" id="cG">-</div><div class="s" id="cGs">del capital en acciones</div></div>
+      <div class="kpi"><div class="lbl">🟡 Mantener</div><div class="v" style="color:var(--y)" id="cY">-</div><div class="s" id="cYs">del capital en acciones</div></div>
+      <div class="kpi"><div class="lbl">🔴 Vender</div><div class="v" style="color:var(--r)" id="cR">-</div><div class="s" id="cRs">del capital en acciones</div></div>
     </div>
 
     <!-- SEÑALES ACTIVAS -->
@@ -153,11 +187,36 @@ function pct(n,d){ n=num(n); if(n===null||isNaN(n)) return "—"; d=(d===undefin
 function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function sgn(n){ n=num(n); return n===null?"":(n>=0?"pos":"neg"); }
 
+// ── Semáforo con tus reglas (igual que en los archivos VI_[TICKER]) ──
+// Verde   = zona de compra: margen ≥ umbral del ticker y calidad ≥ 65
+// Amarillo= entre la línea de venta y el umbral de compra
+// Rojo    = zona de venta: calidad ≥ 80 → precio > VI +50% (recortar 50%)
+//                          calidad 65-79 o sin dato → precio > VI +10%
+//                          calidad < 65 (en cartera) → margen < 15%
+function lineaVenta(r){            // margen por debajo del cual el ticker entra en rojo
+  var q=num(r.calidad);
+  if(q!==null && q>=80) return -0.50;
+  if(q!==null && q<65 && !r._wl) return 0.15;
+  return -0.10;
+}
 function zona(r){
-  var m=num(r.margen), u=num(r.umbral);
+  var m=num(r.margen), u=num(r.umbral), q=num(r.calidad);
   if(m===null) return "n";
   if(u===null) u=0.2;
-  return m>=u?"g":(m>=0?"y":"r");
+  var c=r.senal&&r.senal.codigo;
+  if(c==="COMPRAR") return "g";
+  if(c==="VENDER"||c==="RECORTAR_50") return "r";
+  if(c==="MANTENER"||c==="MANTENER_SIN_APORTES"||c==="VIGILAR") return "y";
+  // Watchlist (ESPERAR) o sin señal del script: misma lógica con margen y calidad
+  if(m>=u && (q===null||q>=65)) return "g";
+  return m>=lineaVenta(r)?"y":"r";
+}
+function reglas(r){                // texto bajo el margen: dónde compra y dónde vende
+  var u=num(r.umbral); if(u===null) u=0.2;
+  var q=num(r.calidad), v=lineaVenta(r);
+  var compra=(q!==null&&q<65)?"no compra":"compra ≥"+(u*100).toFixed(0)+"%";
+  if(r._wl) return compra;
+  return compra+"<br>"+(v<0?"venta VI+"+(-v*100).toFixed(0)+"%":"venta <"+(v*100).toFixed(0)+"%");
 }
 function pill(r){
   var z=zona(r), cls={g:"pg",y:"py",r:"pr",n:"pn"}[z];
@@ -180,21 +239,26 @@ function news(t){
     '<span style="font-size:10px;color:var(--mu)">Google News</span></div>';
 }
 
-// Barra: precio de compra (VI×(1−u)) · VI · precio actual
+// Barra de precio: verde = zona de compra · amarillo = mantener · rojo = zona de venta
+// Marcas: precio de compra (VI×(1−umbral)), VI y precio de venta (según calidad)
 function gauge(r){
-  var vi=num(r.vi), p=num(r.precio), u=num(r.umbral);
+  var vi=num(r.vi), p=num(r.precio), u=num(r.umbral), q=num(r.calidad);
   if(!vi||!p) return "";
   if(u===null) u=0.2;
-  var buy=vi*(1-u), lo=Math.min(buy,p)*0.9, hi=Math.max(vi,p)*1.08, span=hi-lo;
+  var sinCompra=(q!==null&&q<65);
+  var buy=vi*(1-u), sell=vi*(1-lineaVenta(r));
+  var lo=Math.min(buy,p,sell)*0.92, hi=Math.max(vi,p,sell)*1.06, span=hi-lo;
   function x(v){ return Math.max(0,Math.min(100,(v-lo)/span*100)); }
   var z=zona(r), col={g:"var(--g)",y:"var(--y)",r:"var(--r)",n:"var(--mu)"}[z];
-  return '<div class="gauge">'+
-    '<div class="zone" style="left:0;width:'+x(buy)+'%;background:rgba(86,211,100,.25)"></div>'+
-    '<div class="zone" style="left:'+x(buy)+'%;width:'+(x(vi)-x(buy))+'%;background:rgba(227,179,65,.18)"></div>'+
-    '<div class="zone" style="left:'+x(vi)+'%;right:0;background:rgba(248,81,73,.18)"></div>'+
-    '<div class="mk" style="left:'+x(buy)+'%"><span>compra '+usd(buy,0)+'</span></div>'+
-    '<div class="mk" style="left:'+x(vi)+'%"><span>VI '+usd(vi,0)+'</span></div>'+
-    '<div class="pt" style="left:'+x(p)+'%;background:'+col+'"></div></div>';
+  var gEnd=sinCompra?0:x(buy), sx=x(sell);
+  var marcas='<div class="mk" style="left:'+x(vi)+'%"><span>VI '+usd(vi,0)+'</span></div>';
+  if(!sinCompra) marcas+='<div class="mk" style="left:'+x(buy)+'%"><span>compra '+usd(buy,0)+'</span></div>';
+  if(!r._wl && Math.abs(sell-vi)/vi>0.01) marcas+='<div class="mk up" style="left:'+sx+'%;background:var(--r)"><span>venta '+usd(sell,0)+'</span></div>';
+  return '<div class="gauge'+(r._wl?'':' g2')+'">'+
+    '<div class="zone" style="left:0;width:'+gEnd+'%;background:rgba(86,211,100,.28)"></div>'+
+    '<div class="zone" style="left:'+gEnd+'%;width:'+Math.max(0,sx-gEnd)+'%;background:rgba(227,179,65,.20)"></div>'+
+    '<div class="zone" style="left:'+sx+'%;right:0;background:rgba(248,81,73,.22)"></div>'+
+    marcas+'<div class="pt" style="left:'+x(p)+'%;background:'+col+'"></div></div>';
 }
 
 function signal(r){
@@ -210,7 +274,7 @@ function cardPos(r){
   var h='<div class="card"><div class="pos-h"><div><span class="tk">'+esc(r.ticker)+'</span>'+
     (tiene?'<span class="hold">'+num(r.cantidad).toFixed(3)+' acc.</span>':'<span class="hold" style="color:var(--mu);border-color:var(--bd);background:var(--s2)">sin posición</span>')+
     '<div class="sub">Peso: '+pct(r.pesoGrupo,1).replace("+","")+' del grupo · '+pct(r.pesoCuenta,1).replace("+","")+' de la cuenta</div></div>'+
-    '<div style="text-align:right">'+pill(r)+'<div class="um">umbral '+pct(r.umbral,0).replace("+","")+'</div></div></div>'+
+    '<div style="text-align:right">'+pill(r)+'<div class="um">'+reglas(r)+'</div></div></div>'+
     signal(r)+gauge(r)+
     '<div class="m4">'+
       '<div><div class="l">Precio</div><div class="v">'+usd(r.precio)+'</div></div>'+
@@ -240,7 +304,7 @@ function cardWl(r){
   var dist=num(r.distancia);
   return '<div class="card"><div class="pos-h"><div><span class="tk">'+esc(r.ticker)+'</span>'+
     '<div class="sub">'+(dist!==null?(dist>=0?'<span class="pos">En zona de compra</span>':'Falta '+pct(-dist).replace("+","")+' de caída para comprar'):'')+'</div></div>'+
-    '<div style="text-align:right">'+pill(r)+'<div class="um">umbral '+pct(r.umbral,0).replace("+","")+'</div></div></div>'+
+    '<div style="text-align:right">'+pill(r)+'<div class="um">'+reglas(r)+'</div></div></div>'+
     signal(r)+gauge(r)+
     '<div class="m4">'+
       '<div><div class="l">Precio</div><div class="v">'+usd(r.precio)+'</div></div>'+
@@ -273,15 +337,122 @@ function pintarLista(){
     '<div class="card" style="color:var(--mu);text-align:center">Sin datos</div>';
 }
 
+// ── 1. OBJETIVO: cartera vs S&P desde el inicio, base 100 ─────────────
+function fechaCorta(f){ var m=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]; var p=String(f).split("-"); return (+p[2])+"-"+m[(+p[1])-1]; }
+function lineChart(h){
+  var n=h.fechas.length; if(n<2) return '<div class="s" style="color:var(--mu);font-size:11px">El historial se llenará con los cierres diarios.</div>';
+  var W=360,H=150,pl=30,pr=8,pt=10,pb=20;
+  var all=h.cartera.concat(h.spy), mn=Math.min.apply(null,all), mx=Math.max.apply(null,all);
+  var pad=(mx-mn)*0.12||1; mn-=pad; mx+=pad;
+  function X(i){ return pl+(W-pl-pr)*i/(n-1); }
+  function Y(v){ return pt+(H-pt-pb)*(1-(v-mn)/(mx-mn)); }
+  function path(a){ return a.map(function(v,i){return (i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);}).join(""); }
+  var ticks=[mn+pad,(mn+mx)/2,mx-pad].map(function(v){return Math.round(v);});
+  var g=ticks.map(function(v){return '<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--bd)" stroke-dasharray="2 3"/><text x="'+(pl-4)+'" y="'+(Y(v)+3)+'" text-anchor="end">'+v+'</text>';}).join("");
+  var b100=(100>mn&&100<mx)?'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(100)+'" y2="'+Y(100)+'" stroke="var(--mu)" stroke-width=".6"/>':'';
+  var lc=h.cartera[n-1], ls=h.spy[n-1];
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Índice de tu cartera frente al S&P 500, base 100">'+g+b100+
+    '<path d="'+path(h.spy)+'" fill="none" stroke="var(--mu)" stroke-width="1.6"/>'+
+    '<path d="'+path(h.cartera)+'" fill="none" stroke="var(--bl)" stroke-width="2.2"/>'+
+    '<circle cx="'+X(n-1)+'" cy="'+Y(lc)+'" r="3" fill="var(--bl)"/><circle cx="'+X(n-1)+'" cy="'+Y(ls)+'" r="3" fill="var(--mu)"/>'+
+    '<text x="'+pl+'" y="'+(H-5)+'">'+fechaCorta(h.fechas[0])+'</text><text x="'+(W-pr)+'" y="'+(H-5)+'" text-anchor="end">'+fechaCorta(h.fechas[n-1])+'</text>'+
+    '</svg><div class="legend" style="margin-top:2px"><span><i style="background:var(--bl)"></i>Tu cartera</span><span><i style="background:var(--mu)"></i>SPY</span></div>';
+}
+function pintarObjetivo(d){
+  var h=d.historial||{fechas:[]}, o=d.objetivo||{inicio:"2026-09-01",horizonte:5};
+  var n=(h.fechas||[]).length;
+  if(!n){ document.getElementById("objCard").style.display="none"; return; }
+  var rc=h.cartera[n-1]/h.cartera[0]-1, rs=h.spy[n-1]/h.spy[0]-1, dif=(h.cartera[n-1]-h.spy[n-1]);
+  var c=document.getElementById("objC"); c.textContent=pct(rc); c.className="v "+sgn(rc);
+  var s=document.getElementById("objS"); s.textContent=pct(rs); s.className="v "+sgn(rs);
+  var e=document.getElementById("objD"); e.textContent=(dif>=0?"+":"")+dif.toFixed(1)+" pts"; e.className="v "+sgn(dif);
+  document.getElementById("objBL").textContent=String(o.benchmark||"SPY").split(" ")[0];
+  document.getElementById("objChart").innerHTML=lineChart(h);
+  var ini=new Date(o.inicio+"T12:00:00"), hoy=new Date(), meses=o.horizonte*12;
+  var trans=Math.max(0,(hoy-ini)/(1000*60*60*24*30.4375));
+  document.getElementById("objMes").textContent="mes "+Math.min(meses,Math.floor(trans)+1)+" de "+meses;
+  document.getElementById("objT").style.width=Math.min(100,trans/meses*100).toFixed(1)+"%";
+  document.getElementById("objNota").innerHTML="Desde el cierre del "+fechaCorta(h.fechas[0])+" · base 100 · tu cartera ajustada por depósitos (serie de Hapi); SPY solo precio, sin dividendos. "+
+    (dif>=0?"Vas <b style='color:var(--g)'>por delante</b> del S&amp;P.":"Vas <b style='color:var(--r)'>por detrás</b> del S&amp;P.");
+}
+
+// ── 2 y 3. CUPO DE ACCIONES Y PRÓXIMO APORTE ─────────────────────────
+function pintarPlan(d){
+  var o=d.objetivo||{}, cupo=num(o.cupo)||15, pesoMax=num(o.pesoMax)||0.10, aporte=num(o.aporte)||300;
+  var cuenta=num(d.cuenta&&d.cuenta.valorCuenta)||0;
+  var hold=(d.pv||[]).concat(d.pe||[]).filter(function(r){return num(r.cantidad)>0;});
+  var lleno=hold.length>=cupo;
+
+  // Cupo
+  document.getElementById("cupoN").textContent=hold.length+" / "+cupo;
+  document.getElementById("cupoN").style.color=lleno?"var(--y)":"var(--g)";
+  var bar=document.getElementById("cupoBar"); bar.style.width=Math.min(100,hold.length/cupo*100)+"%"; bar.style.background=lleno?"var(--y)":"var(--bl)";
+  // candidato a salir: primero los rojos; si no, el más cerca de su línea de venta
+  var cand=hold.map(function(r){ return {r:r, z:zona(r), dist:num(r.margen)-lineaVenta(r)}; })
+    .sort(function(a,b){ if((a.z==="r")!==(b.z==="r")) return a.z==="r"?-1:1; return a.dist-b.dist; });
+  var wlBuy=(d.wl||[]).filter(function(r){return r.senal&&r.senal.codigo==="COMPRAR";});
+  var html="";
+  if(cand.length){
+    var c=cand[0], c2=cand[1];
+    html+='<div>Candidato a salir: <b class="mono">'+esc(c.r.ticker)+'</b> '+
+      (c.z==="r"?'<span class="tag warn" style="color:var(--r);border-color:var(--rb);background:var(--rd)">'+esc(c.r.senal?c.r.senal.texto:"zona de venta")+'</span>':
+       '<span style="color:var(--mu)">— a '+(c.dist*100).toFixed(1)+' pts de su línea de venta</span>')+'</div>';
+    if(c2) html+='<div style="color:var(--mu)">Le sigue <b class="mono" style="color:var(--dm)">'+esc(c2.r.ticker)+'</b> ('+(c2.z==="r"?"zona de venta":(c2.dist*100).toFixed(1)+" pts de su línea de venta")+')</div>';
+  }
+  if(lleno){
+    html+= wlBuy.length
+      ? '<div style="margin-top:6px">Para entrar a <b class="mono" style="color:var(--g)">'+wlBuy.map(function(r){return esc(r.ticker);}).join(", ")+'</b> primero tendrías que salir de '+esc(cand[0].r.ticker)+'.</div>'
+      : '<div style="margin-top:6px;color:var(--mu)">Cupo lleno. Hoy ningún ticker de la watchlist está en zona de compra, así que no hay cambio que hacer.</div>';
+  } else {
+    html+='<div style="margin-top:6px;color:var(--mu)">Te quedan '+(cupo-hold.length)+' cupos para acciones nuevas.</div>';
+  }
+  document.getElementById("cupoBody").innerHTML=html;
+
+  // Próximo aporte
+  document.getElementById("apTit").textContent="Próximo aporte · "+usd(aporte,0);
+  document.getElementById("apRegla").textContent="peso máx. "+(pesoMax*100).toFixed(0)+"%";
+  var lista=hold.filter(function(r){return r.senal&&r.senal.codigo==="COMPRAR";}).map(function(r){return {r:r,wl:false};});
+  if(!lleno) wlBuy.forEach(function(r){ lista.push({r:r,wl:true}); });
+  lista.forEach(function(x){
+    var r=x.r, u=num(r.umbral)||0.2;
+    x.exceso=num(r.margen)-u;
+    x.pesoPost=cuenta?((num(r.valor)||0)+aporte)/(cuenta+aporte):0;
+    x.ok=x.pesoPost<=pesoMax;
+    x.acc=num(r.precio)?aporte/num(r.precio):null;
+  });
+  lista.sort(function(a,b){ if(a.ok!==b.ok) return a.ok?-1:1; return b.exceso-a.exceso; });
+  var b="";
+  if(!lista.length){
+    b='<div style="margin-top:8px;font-size:12px;color:var(--mu);line-height:1.6">Hoy ningún ticker cumple tu regla de compra (margen ≥ umbral y calidad ≥ 65). El aporte puede esperar en efectivo hasta que aparezca uno.</div>';
+  } else {
+    var t=lista[0];
+    if(t.ok){
+      b+='<div class="ap-top"><div class="row"><span class="tk">'+esc(t.r.ticker)+'</span><span class="pill pg">'+pct(t.r.margen)+'</span></div>'+
+        '<div style="font-size:12px;color:var(--dm);margin-top:6px;line-height:1.6">≈ '+(t.acc?t.acc.toFixed(3):"—")+' acciones a '+usd(t.r.precio)+
+        '<br>Supera su umbral por '+(t.exceso*100).toFixed(1)+' pts · calidad '+(num(t.r.calidad)===null?"—":num(t.r.calidad).toFixed(0))+
+        '<br>Su peso pasaría de '+pct(t.r.pesoCuenta,1).replace("+","")+' a '+(t.pesoPost*100).toFixed(1)+'% de la cuenta</div></div>';
+    } else {
+      b+='<div style="margin-top:8px;font-size:12px;color:var(--y)">Todos los candidatos pasarían tu peso máximo del '+(pesoMax*100).toFixed(0)+'% con este aporte.</div>';
+    }
+    var resto=t.ok?lista.slice(1):lista;
+    if(resto.length){
+      b+='<div style="font-size:11px;color:var(--mu);margin:6px 0 2px">Otros en zona de compra</div>';
+      b+=resto.map(function(x){
+        return '<div class="ap-row"><span><b class="mono">'+esc(x.r.ticker)+'</b> <span style="color:var(--mu)">margen '+pct(x.r.margen)+(x.wl?' · watchlist':'')+'</span></span>'+
+          (x.ok?'<span class="tag ok">+'+(x.exceso*100).toFixed(1)+' pts</span>':'<span class="tag warn">pasaría a '+(x.pesoPost*100).toFixed(1)+'%</span>')+'</div>';
+      }).join("");
+    }
+  }
+  b+='<div style="font-size:10px;color:var(--mu);margin-top:8px;line-height:1.5">Regla: el que más supera su umbral de compra sin pasar el peso máximo. Puedes cambiar el aporte, el cupo y el peso máximo en la pestaña HISTORIAL (J2:J7). No es asesoría de inversión.</div>';
+  document.getElementById("apBody").innerHTML=b;
+}
+
 function render(d){
   DATA=d; var c=d.cuenta||{};
   document.getElementById("vCuenta").textContent=usd(c.valorCuenta);
   var pnl=document.getElementById("vPnl"); pnl.textContent=usd(c.pnl)+" ("+pct(c.costo?c.pnl/c.costo:null)+")"; pnl.className="mono "+sgn(c.pnl);
   document.getElementById("vCash").textContent=usd(c.efectivo);
-  var y=document.getElementById("vYtd"); y.textContent=pct(c.rendYTD,2); y.className="v "+sgn(c.rendYTD);
-  document.getElementById("vSpyYtd").textContent="SPY "+pct(c.spyYTD,2)+" · "+(num(c.rendYTD)-num(c.spyYTD)>=0?"por encima":"por debajo");
-  var t=document.getElementById("v3m"); t.textContent=pct(c.rend3M,2); t.className="v "+sgn(c.rend3M);
-  document.getElementById("vSpy3m").textContent="SPY "+pct(c.spy3M,2)+" · "+(num(c.rend3M)-num(c.spy3M)>=0?"por encima":"por debajo");
+  pintarObjetivo(d);
   document.getElementById("hapiFecha").textContent=c.actualizado?("Hapi: "+c.actualizado):"";
 
   // composición de la cuenta
@@ -292,8 +463,17 @@ function render(d){
   document.getElementById("legend").innerHTML=partes.map(function(p){return '<span><i style="background:'+p[2]+'"></i>'+p[0]+' '+(p[1]/tot*100).toFixed(0)+'%</span>';}).join("");
 
   // semáforo de la cartera (Valor + Emergente)
-  var g=0,yy=0,r=0; (d.pv||[]).concat(d.pe||[]).forEach(function(x){var z=zona(x); if(z==="g")g++; else if(z==="y")yy++; else if(z==="r")r++;});
-  document.getElementById("cG").textContent=g; document.getElementById("cY").textContent=yy; document.getElementById("cR").textContent=r;
+  (d.wl||[]).forEach(function(x){ x._wl=true; });
+  var cnt={g:0,y:0,r:0}, cap={g:0,y:0,r:0}, capT=0;
+  (d.pv||[]).concat(d.pe||[]).forEach(function(x){
+    var z=zona(x); if(!cnt.hasOwnProperty(z)) return;
+    cnt[z]++; cap[z]+=num(x.valor)||0; capT+=num(x.valor)||0;
+  });
+  ["g","y","r"].forEach(function(k){
+    var id={g:"cG",y:"cY",r:"cR"}[k];
+    document.getElementById(id).textContent=cnt[k];
+    document.getElementById(id+"s").textContent=(capT?(cap[k]/capT*100).toFixed(0):"0")+"% del capital · "+usd(cap[k],0);
+  });
 
   // señales de compra y venta según tus reglas
   var ICON={COMPRAR:"🟢",VENDER:"🔴",RECORTAR_50:"🟠"}, ORD={VENDER:0,RECORTAR_50:1,COMPRAR:2};
@@ -309,6 +489,7 @@ function render(d){
     }).join("<br>");
     box.style.display="block";
   } else { box.style.display="none"; }
+  pintarPlan(d);
 
   var tabs=document.querySelectorAll(".tab");
   var CORTO={pv:"Valor",pe:"Emergente",etf:"ETF",wl:"Watchlist"};
